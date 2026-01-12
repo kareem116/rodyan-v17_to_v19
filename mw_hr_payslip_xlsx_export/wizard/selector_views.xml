@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Copyright 2024 Mina Samir Wahib Gebrail (https://github.com/ambientWave)
+License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html). -->
+
+<odoo>
+    <!--    Form views for wizard reason-->
+    <record id='hr_payslip_selector_xlsx_export_view_form' model='ir.ui.view'>
+        <field name="name">payslip_selector_xlsx_export</field>
+        <field name="model">payslip.xlsx.export</field>
+        <field name="arch" type="xml">
+            <form string="Select Payslips to be exported">
+                <!-- <label for="reschedule_combine_remaining_loan_lines" string="Reschedule Remaining Installments"/>
+                <field name="reschedule_combine_remaining_loan_lines" string="Reschedule Remaining Installments"/> -->
+                <label for="payslip_id" string="Payslips"/>
+                <field name="payslip_id" widget="many2many_tags" options="{'color_field': 'color', 'no_create_edit': True}"/>
+                    <!-- <list>
+                        <field name="date"/>
+                        <field name="amount"/>
+                    </list> -->
+
+
+                <footer>
+                    <button name="export_to_xlsx" class="oe_highlight" string="Export" type="object"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

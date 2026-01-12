@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="hr_employee_inherit_joining_date" model="ir.ui.view">
+        <field name="name">hr.employee.joining date.inherit</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <!-- <xpath expr="//h1" position="before">
+                <h1><field name="employee_code" placeholder="Employee's Code"/></h1>
+            </xpath> -->
+            <xpath expr="//field[@name='department_id']" position="after">
+                <field name="joining_date"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

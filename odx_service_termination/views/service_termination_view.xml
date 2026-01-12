@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="service_termination_form_view" model="ir.ui.view">
+        <field name="name">service.termination.form.view</field>
+        <field name="model">hr.termination</field>
+        <field name="arch" type="xml">
+            <form string="Service Termination">
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,approved,cancel"/>
+                    <button name="button_review" invisible="state != 'draft'" string="Review" groups="base.group_user"
+                            class="oe_highlight" type="object"/>
+                    <button name="button_confirm" invisible="state != 'review'" string="Confirm" groups="base.group_user"
+                            class="oe_highlight" type="object"/>
+                    <button name="validate_termination" invisible="state != 'confirmed'" string="Approve" groups="hr.group_hr_manager"
+                            class="oe_highlight" type="object"/>
+                    <button name="button_cancel" invisible="state == 'cancel'" string="Cancel"
+                            groups="hr.group_hr_manager" type="object"/>
+                </header>
+                <sheet>
+
+                    <div class="oe_button_box" name="button_box">
+                        <button type="object"
+                                class="oe_stat_button"
+                                id="journal_entries"
+                                icon="fa-files-o"
+                                name="open_entries"
+                                groups="hr.group_hr_manager,account.group_account_manager"
+                                invisible="move_id == 'False'"
+                                string="Journal Entries">
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h2>
+                            <field name="termination_code" readonly="state != 'draft'"/>
+                        </h2>
+                    </div>
+                    <group string="Employee Details">
+                        <group>
+                            <field name="employee_id" readonly="state != 'draft'"/>
+                            <field name="job_id" readonly="state != 'draft'"/>
+                            <field name="company_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="date" readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+                    <group string="Contract Details">
+                        <group>
+                            <field name="contract_id"
+                            readonly="state != 'draft'"
+                            domain="[('employee_id','=',employee_id)]"/>
+                        </group>
+                        <group>
+                            <field name="hire_date" readonly="state != 'draft'"/>
+                            <field name="job_ending_date" readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="settlement_details" string="Settlement Details">
+                            <group string="Settlement Details">
+                                <group>
+                                    <field name="settlement_method" widget="selection" readonly="state == 'approved'" required="state == 'confirmed'"/>
+                                    <field name="terminating_reason" readonly="state != 'draft'"/>
+                                    <field name="journal_id" widget="selection" readonly="state == 'approved'" required="state == 'confirmed'"/>
+                                    <field name="notes"/>
+                                </group>
+                                <group>
+                                    <field name="total_deserve" force_save="1"/>
+                                    <field name="deserve_salary_amount" force_save="1"/>
+                                    <field name="deduction_amount" readonly="1"/>
+                                    <field name="total_deserve_amount" force_save="1"/>
+                                    <field name="move_id" invisible="1"/>
+                                </group>
+                            </group>
+                            <group name="eos_calculation" string="End of Service">
+                                <group>
+                                    <field name="with_total"/>
+                                    <!-- <field name="with_manual_assign"/> -->
+                                    <field name="basic_salary" force_save="1"/>
+<!--                                     <field name="manual_basic_salary" force_save="1"/> -->
+                                    <field name="working_period">
+                                        <span>Months</span>
+                                    </field>
+                                    <field name="deduction_amount" readonly="state != 'draft'"/>
+                                    <field name="deduction_reason_id" readonly="state != 'draft'"/>
+                                </group>
+                                <group>
+                                    <field name="period_in_years"/>
+                                </group>
+                            </group>
+                            <group name="vacation_cal" string="Leave Details">
+                                <group>
+                                    <field name="vacation_days"/>
+                                    <field name="deserve_salary_amount" string="Value of Remaining Leaves" force_save="1"/>
+                                </group>
+                                <group></group>
+
+                            </group>
+                        </page>
+                        <page name="approvals" string="Approval Details">
+                            <group>
+                                <group>
+                                    <field name="approved_by"/>
+                                </group>
+                                <group>
+                                    <field name="approval_date"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="service_termination_tree_view" model="ir.ui.view">
+        <field name="name">service.termination.tree.view</field>
+        <field name="model">hr.termination</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="termination_code"/>
+                <field name="date"/>
+                <field name="employee_id"/>
+                <field name="job_id"/>
+                <field name="total_deserve"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+
+    <record id="action_service_termination" model="ir.actions.act_window">
+        <field name="name">Service Termination</field>
+        <field name="res_model">hr.termination</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+    <!-- Payment Method -->
+    <record model="ir.ui.view" id="termination_settlement_tree_view">
+        <field name="name">termination.settlement.tree.view</field>
+        <field name="model">termination.payments</field>
+        <field name="type">list</field>
+        <field name="arch" type="xml">
+            <list string="Termination Rules">
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="termination_settlement_form_view">
+        <field name="name">termination.settlement.form.view</field>
+        <field name="model">termination.payments</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Termination Rules">
+                <sheet>
+                    <div class="oe_title">
+                        <h2>
+                            <field name="name"/>
+                        </h2>
+                    </div>
+                    <label for="company_id" string="Company"/>
+                    <field name="company_id"/>
+                    <group name="account_details" string="Account Details">
+                        <group>
+                            <field name="debit_account_id"/>
+
+                            <field name="leave_debit_account_id"/>
+                            <field name="salary_debit_account_id"/>
+                           <field name="deduction_debit_account_id"/>
+                        </group>
+                        <group>
+                            <field name="credit_account_id"/>
+                            <field name="leave_credit_account_id"/>
+                            <field name="salary_credit_account_id"/>
+                           <field name="deduction_credit_account_id"/>
+                        </group>
+                        
+                    </group>
+                    <notebook>
+                        <page string="Settlements">
+                            <span style="color:#808080">The following fields are considered in the calculation of the
+                                settlement.
+                            </span>
+
+                            <field name="field_ids" nolabel="1">
+                                <list editable="top">
+                                    <field name="name" readonly="1"/>
+                                    <field name="ttype" readonly="1"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_termination_settlement_tree_view">
+        <field name="name">Settlement Method</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">termination.payments</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="termination_settlement_tree_view"/>
+    </record>
+
+
+    <!-- This Menu Item will appear in the Upper bar, That's why It needs NO parent or action -->
+    <menuitem id="menu_hr_terminationv_root" name="Service Termination" sequence="46"
+    web_icon="odx_service_termination,static/description/icon.png"/>
+    <menuitem action="action_service_termination" id="hr_menu_hr_termination" parent="menu_hr_terminationv_root"
+              groups="hr.group_hr_manager" sequence="1"/>
+    <menuitem id="termination_payments_menu" name="Settlement Method" parent="menu_hr_terminationv_root"
+              action="action_termination_settlement_tree_view" sequence="2"/>
+
+</odoo>

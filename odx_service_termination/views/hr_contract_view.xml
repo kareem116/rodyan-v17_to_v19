@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_version_form_view_service_termination_inherit" model="ir.ui.view">
+        <field name="name">hr.version.form.service.termination.inherit</field>
+        <field name="model">hr.version</field>
+        <field name="inherit_id" ref="hr.hr_contract_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page name="allowance" string="Allowances">
+                    <group col="2" colspan="2" name="right_column">
+                        <separator colspan="2" string="Allowance"/>
+                        <group>
+                            <field name="is_trans"/>
+                            <label for="transportation_allowance" string="Transportation"/>
+                            <div class="o_row">
+                                <field name="transportation_allowance"/>&#160;<span
+                                    invisible="not is_trans">%
+                            </span>
+                            </div>
+                            <field name="is_house"/>
+                            <label for="housing_allowance" string="Housing"/>
+                            <div class="o_row">
+                                <field name="housing_allowance"/>&#160;<span
+                                    invisible="not is_house">%
+                            </span>
+                            </div>
+                            <field name="is_mobile"/>
+                            <label for="mobile_allowance" string="Mobile"/>
+                            <div class="o_row">
+                                <field name="mobile_allowance"/>&#160;<span
+                                    invisible="not is_mobile">%
+                            </span>
+                            </div>
+                            <field name="is_over"/>
+                            <label for="overtime_allowance" string="Overtime"/>
+                            <div class="o_row">
+                                <field name="overtime_allowance"/>&#160;<span
+                                    invisible="not is_over">%
+                            </span>
+                            </div>
+                        </group>
+                        <group>
+                            <field name="is_work"/>
+                            <label for="work_allowance" string="Work"/>
+                            <div class="o_row">
+                                <field name="work_allowance"/>&#160;<span
+                                    invisible="not is_work">%
+                            </span>
+                            </div>
+                            <field name="is_reward"/>
+                            <label for="reward" string="Reward"/>
+                            <div class="o_row">
+                                <field name="reward"/>&#160;<span invisible="not is_reward">
+                                %
+                            </span>
+                            </div>
+                            <field name="is_ticket"/>
+                            <label for="ticket" string="Ticket"/>
+                            <div class="o_row">
+                                <field name="ticket"/>&#160;<span invisible="not is_ticket">
+                                %
+                            </span>
+                            </div>
+                            <field name="is_other"/>
+                            <label for="other_allowance" string="Other"/>
+                            <div class="o_row">
+                                <field name="other_allowance"/>&#160;<span
+                                    invisible="not is_other">%
+                            </span>
+                            </div>
+                        </group>
+                    </group>
+                </page>
+                <page name="gosi_details" string="GOSI Details" invisible="country_name != 'SA'">
+                    <group string="GOSI Details" invisible="country_name != 'SA'">
+                        <field name="gosi" invisible="country_name != 'SA'"/>
+                        <field name="gosi_in_payslip" invisible="country_name != 'SA'"/>
+                        <field name="country_name" invisible="1"/>
+                    </group>
+                </page>
+                <page name="termination_info" string="Termination Info">
+                    <group>
+                        <field name="is_terminated"/>
+                        <field name="end_of_service" string="End of Service Date" invisible="not is_terminated"/>
+                        <field name="trial_date_start"/>
+                        <field name="working_hours"/>
+                        <field name="total_des"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

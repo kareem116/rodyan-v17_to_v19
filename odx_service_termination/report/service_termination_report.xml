@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_service_termination_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <p align="center" style="font-size: large;text-decoration: underline;">
+                            <strong>Service Termination Report</strong>
+                        </p>
+                        <br/>
+                        <!--<div style="width:100%">-->
+                        <!--    <div style="width:50%; float:left;">-->
+                        <!--        <strong size="4">Termination Number:</strong>-->
+                        <!--        <span t-field="o.termination_code"/>-->
+                        <!--    </div>-->
+                        <!--    <div style="width:50%; float:right;">-->
+                        <!--        <strong size="4">State:</strong>-->
+                        <!--        <span t-field="o.state"/>-->
+                        <!--    </div>-->
+                        <!--</div>-->
+                        <p/>
+                        <br/>
+                        <div>
+                            <p style="font-size: large;">
+                                <font size="4">
+                                    <strong>
+                                        <b>Employee Details:</b>
+                                    </strong>
+                                </font>
+                            </p>
+                        </div>
+                        <div style="width:100%">
+                            <div style="width:100%; float:left;">
+                                <strong size="4">Employee:</strong>
+                                <span t-field="o.employee_id.name"/>
+                            </div>
+                            <!--<div style="width:50%; float:right;">-->
+                            <!--    <strong size="4">Application Date:</strong>-->
+                            <!--    <span t-field="o.date"/>-->
+                            <!--</div>-->
+                        </div>
+                        <p/>
+                        <div>
+                            <div style="width:50%; float:left;">
+                                <strong size="4"/>
+                            </div>
+                            <div style="width:50%; float:right;">
+                                <strong size="4"/>
+                            </div>
+                        </div>
+                        <p/>
+                        <div style="width:100%">
+                            <div style="width:50%; float:left;">
+                                <strong size="4">Employee code:</strong>
+                                <span t-field="o.employee_id.employee_code"/>
+                            </div>
+                            <div style="width:50%; float:right;">
+                                <strong size="4">Job Title:</strong>
+                                <span t-field="o.job_id.name"/>
+                            </div>
+                        </div>
+                        <p/>
+                        <br/>
+                        <br/>
+                        <div style="width:100%">
+                            <!--<div style="width:50%; float:left;">-->
+                            <!--    <strong size="4">Contract:</strong>-->
+                            <!--    <span t-field="o.contract_id.name"/>-->
+                            <!--</div>-->
+                            <div style="width:50%; float:left;">
+                                <strong size="4">Join Date:</strong>
+                                <span t-field="o.hire_date"/>
+                            </div>
+                            <div style="width:50%; float:right;">
+                                <strong size="4">Job Ending Date:</strong>
+                                <span t-field="o.job_ending_date"/>
+                            </div>
+                        </div>
+                        <!--<br/>-->
+                        <!--<div style="width:100%">-->
+                        <!--    <div style="width:50%; float:right;">-->
+                        <!--        <strong size="4">Job Ending Date:</strong>-->
+                        <!--        <span t-field="o.job_ending_date"/>-->
+                        <!--    </div>-->
+                        <!--</div>-->
+                        <p/>
+                        <!--<br/>-->
+                        <!--<br/>-->
+                        <!--<div style="width:100%">-->
+                        <!--    <div style="width:50%; float:left;">-->
+                        <!--        <strong size="4">Settlement Method:</strong>-->
+                        <!--        <span t-field="o.settlement_method.name"/>-->
+                        <!--    </div>-->
+                        <!--    <div style="width:50%; float:right;">-->
+                        <!--    </div>-->
+                        <!--</div>-->
+                        <br/>
+                        <div style="width:100%">
+                            <div style="width:100%;">
+                                <strong size="4">Terminating Reason :</strong>
+                                <span t-field="o.terminating_reason"/>
+                            </div>
+                        </div>
+                        <p/>
+                        <p/>
+                        <br/>
+                        
+                        
+                        <br/>
+                        <br/>
+
+                        <div>
+                            <p style="font-size: large;">
+                                <font size="4">
+                                    <strong>
+                                        <b>End Of Service:</b>
+                                    </strong>
+                                </font>
+                            </p>
+                        </div>
+                        
+                        <div style="width:100%">
+                            <div style="width:50%; float:left;">
+                                <strong size="4">EOS Amount:</strong>
+                                <span t-esc="round(o.total_deserve, 2)"/>
+                            </div>
+                            <div style="width:50%; float:right;">
+                                <strong size="4">Leave Pay:</strong>
+                                <span t-esc="round(o.deserve_salary_amount, 2)"/>
+                            </div>
+                            <div style="width:50%; float:left;">
+                                <strong size="4">Total Salary:</strong>
+                                <span t-esc="round(o.basic_salary, 2)"/>
+                            </div>
+                        </div>
+                        <div style="width:100%">
+                            <div style="width:50%; float:right;">
+                                <strong size="4">Deduction Amount:</strong>
+                                <span t-esc="round(o.deduction_amount, 2)"/>
+                            </div>
+                        </div>
+                        <p/>
+                        <br/>
+                        <div style="width:100%">
+                            <div style="width:50%;float:left;">
+                                <strong size="4">Total Deserved:</strong>
+                                <span t-esc="round(o.total_deserve_amount, 2)"/>
+                            </div>
+                        </div>
+                        <br/>
+                        <div style="clear:both;"/> <!-- Ensures the next div moves to a new line -->
+                        <div style="width:100%">
+                            <div style="width:50%; float:left;">
+                                <strong size="4">Deduction Reason:</strong>
+                                <span t-esc="o.deduction_reason_id.reason"/>
+                            </div>
+                        </div>
+                        <br/>
+                        <br/>
+
+                        <!--<div>-->
+                        <!--    <p style="font-size: large;">-->
+                        <!--        <font size="4">-->
+                        <!--            <strong>-->
+                        <!--                <b>End Of Service:</b>-->
+                        <!--            </strong>-->
+                        <!--        </font>-->
+                        <!--    </p>-->
+                        <!--</div>-->
+                        <!--<div style="width:100%">-->
+                        <!--    <div style="width:50%; float:left;">-->
+                        <!--        <strong size="4">Total Salary:</strong>-->
+                        <!--        <span t-esc="round(o.basic_salary, 2)"/>-->
+                        <!--    </div>-->
+                        <!--</div>-->
+                        <br/>
+                        <!--<div style="width:100%">-->
+                        <!--    <div style="width:50%; float:left;">-->
+                        <!--        <strong size="4">Working Period:</strong>-->
+                        <!--        <span t-esc="round(o.working_period, 2)"/>-->
+                        <!--    </div>-->
+                        <!--    <div style="width:50%; float:right;">-->
+                        <!--        <strong size="4">Years:</strong>-->
+                        <!--        <span t-esc="round(o.period_in_years, 2)"/>-->
+                        <!--    </div>-->
+                        <!--</div>-->
+                        <br/>
+                        <br/>
+                        <br/>
+                        <p/>
+                        <p/>
+                        <p/>
+                        <div>
+                            <p style="font-size: large;">
+                                <font size="4">
+                                    <strong>
+                                        <b>Leave Details:</b>
+                                    </strong>
+                                </font>
+                            </p>
+                        </div>
+                        <div style="width:100%">
+                            <div style="width:50%; float:left;">
+                                <strong size="4">Remaning Leaves:</strong>
+                                <span t-field="o.vacation_days"/>
+                            </div>
+                            <div style="width:50%; float:right;">
+                                <strong size="4">Leave Pay:</strong>
+                                <span t-esc="round(o.deserve_salary_amount)"/>
+                            </div>
+                            <!--<div style="width:50%; float:right;">-->
+                            <!--    <strong size="4">Salary Amount:</strong>-->
+                            <!--    <span t-field="o.salary_amount"/>-->
+                            <!--</div>-->
+                        </div>
+                        <br/>
+                        <!--<div style="width:100%">-->
+                        <!--    <div style="width:100%;">-->
+                        <!--        <strong size="4">Leave Pay:</strong>-->
+                        <!--        <span t-esc="round(o.deserve_salary_amount)"/>-->
+                        <!--    </div>-->
+                        <!--</div>-->
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <p/>
+                        <p/>
+                        <p/>
+                        <div>
+                            <p style="font-size: large;">
+                                <font size="4">
+                                    <strong>
+                                        <b>Deduction Details:</b>
+                                    </strong>
+                                </font>
+                            </p>
+                        </div>
+                        <div style="width:100%">
+                            <div style="width:50%; float:left;">
+                                <strong size="4">Deduction Amount:</strong>
+                                <span t-esc="round(o.deduction_amount, 2)"/>
+                            </div>
+                            <!--<div style="width:50%; float:right;">-->
+                            <!--    <strong size="4">Deduction Reason:</strong>-->
+                            <!--    <span t-esc="o.deduction_reason_id.reason"/>-->
+                            <!--</div>-->
+                        </div>
+                        <br/>
+                        
+                        
+                        
+                        <div style="width:100%; margin-top:40px;">
+                            <table class="table table-bordered" style="width:100%; text-align:center;">
+                                <thead>
+                                    <tr>
+                                        <th style="background-color:lightgrey; width:25%;">Approval</th>
+                                        <th style="background-color:lightgrey; width:25%;">Approval</th>
+                                        <th style="background-color:lightgrey; width:25%;">Approval</th>
+                                        <th style="background-color:lightgrey; width:25%;">Approval</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="padding:50px; width:25%;"/>
+                                        <td style="padding:50px; width:25%;"/>
+                                        <td style="padding:50px; width:25%;"/>
+                                        <td style="padding:50px; width:25%;"/>
+                                    </tr>
+                                    <tr>
+                                        <td style="width:25%;">Employee</td>
+                                        <td style="width:25%;">Financial Department</td>
+                                        <td style="width:25%;">Human Resources</td>
+                                        <td style="width:25%;">CEO</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!--<div style="width:100%">-->
+                        <!--    <div style="width:50%; float:left;">-->
+                        <!--        <strong size="4">Approved By:</strong>-->
+                        <!--        <span t-field="o.approved_by.name"/>-->
+                        <!--    </div>-->
+                        <!--    <div style="width:50%; float:right;">-->
+                        <!--        <strong size="4">Approval Date:</strong>-->
+                        <!--        <span t-field="o.approval_date"/>-->
+                        <!--    </div>-->
+                        <!--</div>-->
+                        <!--<br/>-->
+                        <!--<br/>-->
+                        <!--<br/>-->
+                        <!--<div style="width:100%">-->
+                        <!--    <div style="width:75%; float:left;">-->
+                        <!--        <strong style="font-size: large;">Notes:</strong>-->
+                        <!--        <span t-field="o.notes"/>-->
+                        <!--    </div>-->
+                        <!--    <div style="width:25%; float:right;">-->
+                        <!--        <strong style="font-size: large;">Signature:</strong>-->
+                        <!--    </div>-->
+                        <!--</div>-->
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

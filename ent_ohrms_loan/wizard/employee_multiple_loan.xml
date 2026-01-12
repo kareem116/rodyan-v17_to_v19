@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--    Form views for wizard reason-->
+    <record id='employee_multiple_loans_view_form' model='ir.ui.view'>
+        <field name="name">employee_multiple_loans</field>
+        <field name="model">employee.loan.multiple</field>
+        <field name="arch" type="xml">
+            <form string="Selected employee has multiple running loans">
+                <!-- <label for="reschedule_combine_remaining_loan_lines" string="Reschedule Remaining Installments"/>
+                <field name="reschedule_combine_remaining_loan_lines" string="Reschedule Remaining Installments"/> -->
+                <label for="employee_loan_line_ids" string="Remaining Installments"/>
+                <field name="employee_loan_line_ids" string="Remaining Installments">
+                    <list>
+                        <field name="date"/>
+                        <field name="amount"/>
+                    </list>
+                </field>
+                <group>
+                    <group>
+                        <!-- <label for="combining_installment_no" string="Number of Installments"/> -->
+                        <!-- <span>Number of Installments</span> -->
+                        <field name="combining_installment_no" no_label="1"/>
+                        <!-- <br></br> -->
+                        <!-- <label for="payment_date_of_combined_installments" string="Payment Start Date"/> -->
+                        <!-- <span>Number of Installments</span> -->
+                        <field name="payment_date_of_combined_installments" class="col-4" no_label="1"/>
+                    </group>
+                    <group>
+                        <!-- <label for="remaining_loan_lines_amount" string="Sum of Remaining Installments"/> -->
+                        <field name="remaining_loan_lines_amount" no_label="1"/>
+                        <!-- <br></br> -->
+                        <!-- <label for="new_loan_amount" string="New Loan Amount"/> -->
+                        <field name="new_loan_amount" no_label="1"/>
+                        <!-- <br></br> -->
+                        <!-- <label for="total_loan_amount" string="Total Amount"/> -->
+                        <field name="total_loan_amount" no_label="1"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_proceed" class="oe_highlight" string="Proceed" type="object"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

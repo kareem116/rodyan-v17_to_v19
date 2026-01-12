@@ -1,0 +1,12 @@
+<odoo>
+    <record id="view_hr_termination_form_inherit" model="ir.ui.view">
+        <field name="name">hr.termination.form.inherit</field>
+        <field name="model">hr.termination</field>
+        <field name="inherit_id" ref="odx_service_termination.service_termination_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='validate_termination']" position="attributes">
+                <attribute name="groups">qs_service_termination_approve.group_hr_service_termination_approval</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

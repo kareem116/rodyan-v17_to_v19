@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_termination_manager_rule" model="ir.rule">
+        <field name="name">Hr Termination Manager</field>
+        <field name="model_id" ref="model_hr_termination"/>
+        <field name="domain_force">[(1,'=',1)]</field>
+        <field name="groups" eval="[(4, ref('hr.group_hr_manager'))]"/>
+    </record>
+    <record id="hr_termination_configuration_manager_rule" model="ir.rule">
+        <field name="name">User can only see termination configurations that belong to active company</field>
+        <field name="model_id" ref="model_termination_payments"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+<!--         <field name="perm_create" eval="0"/>
+        <field name="perm_write" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+        <field name="perm_read" eval="1"/> -->
+    </record>
+</odoo>

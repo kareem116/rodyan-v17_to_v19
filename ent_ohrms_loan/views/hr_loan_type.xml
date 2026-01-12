@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+
+    <!--     Loan Type -->
+    <!--Loan type Form view-->
+    <record id="hr_loan_type_form_view" model="ir.ui.view">
+        <field name="name">hr.loan.form</field>
+        <field name="model">hr.loan.type</field>
+        <field name="arch" type="xml">
+            <form string="Loan Type">
+                <sheet>
+                    <group col="4">
+                        <field name="name"/>
+                        <!--                        <field name="default_account" required="1"/>-->
+                        <field name="credit_account_id" required="1"/>
+                        <field name="debit_account_id" required="1"/>
+                        <field name="journal_id" required="1"/>
+                        <field name="rule_code" required="1"/>
+                        <field name="rule_structure_id" required="1"/>
+                        <field name="company_id" required="1"/>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="act_hr_employee_loan_type" model="ir.actions.act_window">
+        <field name="name">Loan Types</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">hr.loan.type</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!--Loan Type Tree view-->
+    <record id="hr_loan_type_tree_view" model="ir.ui.view">
+        <field name="name">hr.loan.tree</field>
+        <field name="model">hr.loan.type</field>
+        <field name="arch" type="xml">
+            <list string="Loan Requests">
+                <field name="name" required="1"/>
+                <!--                <field name="default_account" required="1"/>-->
+                <field name="credit_account_id" required="1"/>
+                <field name="debit_account_id" required="1"/>
+                <field name="journal_id" required="1"/>
+
+            </list>
+        </field>
+    </record>
+
+
+    <menuitem name="Loan Type"
+              id="menu_hr_loan_Type"
+              parent="hr.menu_human_resources_configuration"
+              sequence="1"
+              action="act_hr_employee_loan_type"
+    />
+</odoo>

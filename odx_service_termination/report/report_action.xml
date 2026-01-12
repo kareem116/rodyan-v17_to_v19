@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+        <record id="service_termination_report" model="ir.actions.report">
+        <field name="name">HR Termination</field>
+        <field name="model">hr.termination</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">odx_service_termination.report_service_termination_template</field>
+        <field name="report_file">odx_service_termination.report_service_termination_template</field>
+        <field name="binding_model_id" ref="odx_service_termination.model_hr_termination"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

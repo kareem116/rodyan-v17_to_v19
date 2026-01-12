@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="ir.ui.view" id="account_move_form_view_inherit_service_termination">
+        <field name="name">account.move.form.view.inherit.service.termination</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="termination_id" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

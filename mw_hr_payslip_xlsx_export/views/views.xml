@@ -1,0 +1,46 @@
+<!--
+Copyright 2024 Mina Samir Wahib Gebrail (https://github.com/ambientWave)
+License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html). -->
+
+<odoo>
+    <data>
+
+
+        <record model="ir.ui.view" id="mw_hr_payslip_xlsx_export.form">
+            <field name="name">mw_hr_payslip_xlsx_export form</field>
+            <field name="model">hr.payslip</field>
+            <field name="inherit_id" ref="hr_payroll.view_hr_payslip_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//header/field[@name='state']" position="before">
+                    <button name="export_to_xlsx" string="Export to XLSX" type="object" />
+                    
+                </xpath>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="mw_hr_payslip_xlsx_export.tree">
+            <field name="name">mw_hr_payslip_xlsx_export tree</field>
+            <field name="model">hr.payslip</field>
+            <field name="inherit_id" ref="hr_payroll.view_hr_payslip_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//list/header/button[@name='action_print_payslip']" position="after">
+                    <button string="Export to XLSX Tree" name="export_to_xlsx" type="object"/>
+                    
+                </xpath>
+            </field>
+        </record>
+        <!-- <record model="ir.actions.server" id="action_export_xslsx_payslip">
+            <field name="name">Export as XSLSX</field>
+            <field name="model_id" ref="hr_payroll.model_hr_payslip"/>
+            <field name="binding_model_id" ref="hr_payroll.model_hr_payslip" />
+            <field name="state">code</field>
+            <field name="code">
+                if records:
+
+
+                    records.export_to_xlsx()
+            </field>
+        </record> -->
+
+    </data>
+</odoo>

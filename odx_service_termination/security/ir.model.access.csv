@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hr_termination_user,access_hr_termination_user,model_hr_termination,hr.group_hr_user,1,0,0,0
+access_hr_termination_manager,access_hr_termination_manager,model_hr_termination,hr.group_hr_manager,1,1,1,1
+access_termination_payments_user,termination.payments.user,model_termination_payments,hr.group_hr_user,1,0,0,0
+access_termination_payments_manager,termination.payments.manager,model_termination_payments,hr.group_hr_manager,1,1,1,1
+access_ir_model_fields_user,ir.model.fields.user,base.model_ir_model_fields,hr.group_hr_user,1,0,0,0
+access_ir_model_user,ir.model.user,base.model_ir_model,hr.group_hr_user,1,0,0,0
+odx_service_termination.access_termination_deduction_reason_full_perm,access_termination_deduction_reason_full_perm,odx_service_termination.model_termination_deduction_reason,base.group_user,1,1,1,1

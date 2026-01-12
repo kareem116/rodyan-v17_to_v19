@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<!--
+Copyright 2024 Mina Samir Wahib Gebrail (https://github.com/ambientWave)
+License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html). -->
+
+<odoo>
+    
+    <record id="payslip_xlsx" model="ir.actions.report">
+        <field name="name">Payslip</field>
+        <field name="model">hr.payslip</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">mw_hr_payslip_xlsx_export.payslip_xlsx</field>
+        <field name="report_file">Payslip.xlsx</field>
+    </record>
+</odoo>
